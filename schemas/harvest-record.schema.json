@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harvest record envelope",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "source_path",
+    "source_sha256"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "document",
+        "section",
+        "link",
+        "table_row",
+        "code_block",
+        "api",
+        "component",
+        "version_mention"
+      ]
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_line": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
