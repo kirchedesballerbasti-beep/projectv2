@@ -62,5 +62,11 @@
     "content_hash": "FNV-1a 32-bit fingerprint in the initial batch files; useful for quick duplicate hints only, not cryptographic integrity"
   },
   "reproducible_generator": "scripts/harvest.py",
-  "quality_note": "Generated batch snapshots are provenance-linked to source blobs; validate and regenerate with the script before downstream production use."
+  "quality_note": "Generated batch snapshots are provenance-linked to source blobs; validate and regenerate with the script before downstream production use.",
+  "record_id_validation": {
+    "corpus_batch_ids_unique": true,
+    "duplicate_record_ids": 0,
+    "verified_jsonl_records": 4014
+  },
+  "quality_report": "data/generated/quality-report-snapshot.json"
 }
