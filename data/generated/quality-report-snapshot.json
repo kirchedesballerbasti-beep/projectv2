@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_commit": "d05bbc1040785bc88ed9f960f1b84e6c7cfa3554",
+  "validated_at": "2026-11-30",
+  "checks": {
+    "jsonl_parsing": "passed for all nine corpus batches and three API extracts",
+    "corpus_batch_record_count": 4014,
+    "unique_corpus_batch_record_ids": 4014,
+    "duplicate_corpus_batch_record_ids": 0,
+    "document_records": 51,
+    "section_records": 763,
+    "link_records": 1359,
+    "table_row_records": 1493,
+    "code_block_metadata_records": 348,
+    "api_table_row_records": 506,
+    "api_records": 33,
+    "api_section_index_entries": 54,
+    "component_catalog_records": 17,
+    "secret_catalog_records": 137,
+    "secret_support_status": {
+      "supported": 99,
+      "partial": 20,
+      "unsupported": 18
+    },
+    "secret_rotation_status": {
+      "documented_green": 1,
+      "documented_yellow": 3,
+      "documented_red": 2,
+      "tbd": 131
+    },
+    "automated_migration_actions": 13,
+    "manual_migration_headings": 84,
+    "release_feature_entries": 82,
+    "api_field_coverage": {
+      "api_records": 33,
+      "fields": {
+        "purpose": {
+          "present": 32,
+          "blank": 1
+        },
+        "versioning": {
+          "present": 22,
+          "blank": 11
+        },
+        "authentication": {
+          "present": 25,
+          "blank": 8
+        },
+        "provider": {
+          "present": 33,
+          "blank": 0
+        },
+        "transport_protocol": {
+          "present": 25,
+          "blank": 8
+        },
+        "usage_within_component": {
+          "present": 26,
+          "blank": 7
+        },
+        "usage_within_opendesk": {
+          "present": 27,
+          "blank": 6
+        },
+        "usage_external_integration": {
+          "present": 27,
+          "blank": 6
+        },
+        "parallel_access": {
+          "present": 33,
+          "blank": 0
+        },
+        "message_protocol": {
+          "present": 26,
+          "blank": 7
+        },
+        "supported_standards": {
+          "present": 16,
+          "blank": 17
+        },
+        "documentation": {
+          "present": 33,
+          "blank": 0
+        }
+      }
+    },
+    "secret_table_shape": {
+      "expected_columns": 7,
+      "rows": 137,
+      "rows_with_unexpected_column_count": 0
+    },
+    "jsonl_files": 16,
+    "total_jsonl_rows_all_outputs": 4923,
+    "specialized_record_ids_unique_per_file": true,
+    "specialized_records": {
+      "secrets": 137,
+      "automated_migration_actions": 13,
+      "manual_migration_headings": 84,
+      "release_feature_entries": 82,
+      "api_tables": 506,
+      "api_records": 33,
+      "api_sections": 54
+    }
+  },
+  "limitations": [
+    "The original source repository referenced by the previous README was not resolvable through GitHub access at harvest time; source/destination mirror verification is not asserted.",
+    "Initial corpus batch content_hash values use FNV-1a 32-bit and are not cryptographic integrity hashes; source_blob_sha provides exact Git object provenance.",
+    "Local-link completeness and exact duplicate groups across the entire corpus have not yet been calculated in the snapshot; the reproducible script emits a quality report.",
+    "The generator was syntax-checked and exercised on a small fixture; it has not yet been run against a complete local checkout of this repository.",
+    "Secret, migration and release indexes are extracted from documented tables/headings; semantic interpretation of prose is intentionally limited and should be reviewed before operational use.",
+    "Focused API section and table datasets intentionally overlap section/table records in the general corpus batches; treat them as convenience views, not additive unique facts."
+  ],
+  "next_validation": [
+    "Run scripts/harvest.py from a local checkout and compare its output with checked-in snapshots.",
+    "Validate all records against schemas/harvest-record.schema.json.",
+    "Resolve source repository/layout discrepancy and recalculate mirror coverage."
+  ]
+}

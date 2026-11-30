@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "kirchedesballerbasti-beep/projectv2",
+  "harvest_branch": "data/structured-harvest-v1",
+  "source_snapshot_commit": "d05bbc1040785bc88ed9f960f1b84e6c7cfa3554",
+  "source_manifest": "data/raw-manifest.json",
+  "snapshot_record_files": [
+    {
+      "path": "data/generated/corpus-batch-01.jsonl",
+      "record_count": 221
+    },
+    {
+      "path": "data/generated/corpus-batch-02.jsonl",
+      "record_count": 981
+    },
+    {
+      "path": "data/generated/corpus-batch-03.jsonl",
+      "record_count": 294
+    },
+    {
+      "path": "data/generated/corpus-batch-04.jsonl",
+      "record_count": 298
+    },
+    {
+      "path": "data/generated/corpus-batch-05.jsonl",
+      "record_count": 530
+    },
+    {
+      "path": "data/generated/corpus-batch-06.jsonl",
+      "record_count": 448
+    },
+    {
+      "path": "data/generated/corpus-batch-07.jsonl",
+      "record_count": 222
+    },
+    {
+      "path": "data/generated/corpus-batch-08.jsonl",
+      "record_count": 548
+    },
+    {
+      "path": "data/generated/corpus-batch-09.jsonl",
+      "record_count": 472
+    }
+  ],
+  "snapshot_totals": {
+    "documents": 51,
+    "sections": 763,
+    "links": 1359,
+    "table_rows": 1493,
+    "code_block_metadata": 348,
+    "total_records": 4014,
+    "serialized_bytes": 1472813,
+    "jsonl_files": 16,
+    "total_jsonl_rows_all_outputs": 4923
+  },
+  "specialized_extracts": {
+    "api_table_rows": 506,
+    "api_records": 33,
+    "api_section_index_entries": 54,
+    "component_catalog_records": 17,
+    "secrets_catalog_records": 137,
+    "automated_migration_actions": 13,
+    "manual_migration_headings": 84,
+    "release_feature_entries": 82,
+    "secret_support_status": {
+      "supported": 99,
+      "partial": 20,
+      "unsupported": 18
+    },
+    "secret_rotation_status": {
+      "documented_green": 1,
+      "documented_yellow": 3,
+      "documented_red": 2,
+      "tbd": 131
+    }
+  },
+  "hash_notes": {
+    "source_blob_sha": "Git blob SHA-1; identifies the exact source blob in the snapshot",
+    "content_hash": "FNV-1a 32-bit fingerprint in the initial batch files; useful for quick duplicate hints only, not cryptographic integrity"
+  },
+  "reproducible_generator": "scripts/harvest.py",
+  "quality_note": "Generated batch snapshots are provenance-linked to source blobs; validate and regenerate with the script before downstream production use.",
+  "record_id_validation": {
+    "corpus_batch_ids_unique": true,
+    "duplicate_record_ids": 0,
+    "verified_jsonl_records": 4014,
+    "specialized_file_records": 316,
+    "specialized_ids_unique_per_file": true
+  },
+  "quality_report": "data/generated/quality-report-snapshot.json",
+  "specialized_extract_paths": [
+    "data/generated/apis-tables.jsonl",
+    "data/generated/api-records.jsonl",
+    "data/generated/api-section-index.jsonl",
+    "data/generated/secrets-catalog.jsonl",
+    "data/generated/secrets-summary.json",
+    "data/generated/automated-migration-actions.jsonl",
+    "data/generated/manual-migration-heading-index.jsonl",
+    "data/generated/release-feature-index.jsonl"
+  ]
+}

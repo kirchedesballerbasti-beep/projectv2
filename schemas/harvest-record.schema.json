@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provenance-aware harvest record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "source_path"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "source_blob_sha"
+      ]
+    },
+    {
+      "required": [
+        "source_sha256"
+      ]
+    }
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "document",
+        "section",
+        "link",
+        "table_row",
+        "code_block",
+        "api",
+        "component",
+        "version_mention",
+        "secret_catalog_entry",
+        "migration_action",
+        "manual_migration_heading",
+        "release_feature"
+      ]
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_blob_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40,64}$",
+      "description": "Git blob SHA identifying the source object in the repository snapshot."
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of source content when generated from a local checkout."
+    },
+    "source_line": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
