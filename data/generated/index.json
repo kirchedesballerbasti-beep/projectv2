@@ -49,7 +49,7 @@
     "table_rows": 1493,
     "code_block_metadata": 348,
     "total_records": 4014,
-    "serialized_bytes": 1469186
+    "serialized_bytes": 1472813
   },
   "specialized_extracts": {
     "api_table_rows": 506,
@@ -85,7 +85,11 @@
   },
   "quality_report": "data/generated/quality-report-snapshot.json",
   "specialized_extract_paths": [
+    "data/generated/apis-tables.jsonl",
+    "data/generated/api-records.jsonl",
+    "data/generated/api-section-index.jsonl",
     "data/generated/secrets-catalog.jsonl",
+    "data/generated/secrets-summary.json",
     "data/generated/automated-migration-actions.jsonl",
     "data/generated/manual-migration-heading-index.jsonl",
     "data/generated/release-feature-index.jsonl"
