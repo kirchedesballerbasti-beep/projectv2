@@ -24,7 +24,11 @@ Run `python3 scripts/harvest.py --root . --out data/generated` after cloning the
 | `tables.jsonl` | Normalized Markdown table rows with source, table number, headers and line |
 | `code_blocks.jsonl` | Code block metadata and SHA-256 fingerprint; code is not copied by default |
 | `api_records.jsonl` | Field/value API records extracted from tables in `apis.md` |
-| `components.jsonl` | Existing component catalog records, preserving evidence references |\n| `secrets-catalog.jsonl` | 137 documented secret metadata records; no secret values |\n| `automated-migration-actions.jsonl` | 13 documented automated migration actions |\n| `manual-migration-heading-index.jsonl` | 84 manual migration headings and release context |\n| `release-feature-index.jsonl` | 82 release and configuration feature entries |
+| `components.jsonl` | Existing component catalog records, preserving evidence references |
+| `secrets-catalog.jsonl` | 137 documented secret metadata records; no secret values |
+| `automated-migration-actions.jsonl` | 13 documented automated migration actions |
+| `manual-migration-heading-index.jsonl` | 84 manual migration headings and release context |
+| `release-feature-index.jsonl` | 82 release and configuration feature entries |
 | `version_mentions.jsonl` | Release/version mentions with file and line provenance |
 | `quality_report.json` | Duplicate candidates, missing titles, unresolved local links and extraction totals |
 
@@ -42,7 +46,11 @@ JSONL is used so each record can be streamed, indexed and independently validate
 8. The generator uses Python standard library only and is deterministic for the same corpus.
 9. Review output diffs and quality report before committing generated snapshots.
 
-## Initial snapshot validation\n\nSee `data/generated/quality-report-snapshot.json` for counts and explicit limitations. All nine corpus JSONL batches were parsed and checked for unique record IDs (4,014/4,014). The focused extracts add 137 secret metadata records, 13 automated migration action entries, 84 manual migration headings and 82 release-feature entries. The 506 API table rows and the 33 API records are additional focused extracts from `apis.md`; they intentionally overlap the general corpus table-row harvest.\n\n## Next stages (incremental)
+## Initial snapshot validation
+
+See `data/generated/quality-report-snapshot.json` for counts and explicit limitations. All nine corpus JSONL batches were parsed and checked for unique record IDs (4,014/4,014). The focused extracts add 137 secret metadata records, 13 automated migration action entries, 84 manual migration headings and 82 release-feature entries. The 506 API table rows and the 33 API records are additional focused extracts from `apis.md`; they intentionally overlap the general corpus table-row harvest.
+
+## Next stages (incremental)
 
 - Recover/confirm the source repository and original paths; reconcile the README/status mismatch.
 - Add a versioned API taxonomy and map each API table to its parent application.
