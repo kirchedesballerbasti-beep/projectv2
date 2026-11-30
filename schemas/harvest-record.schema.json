@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Harvest record envelope",
+  "title": "Provenance-aware harvest record",
   "type": "object",
   "required": [
     "record_id",
     "record_type",
     "source_path",
-    "source_sha256"
+    "source_blob_sha",
+    "data"
   ],
   "properties": {
     "record_id": {
@@ -30,9 +31,10 @@
       "type": "string",
       "minLength": 1
     },
-    "source_sha256": {
+    "source_blob_sha": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^[a-f0-9]{40,64}$",
+      "description": "Git blob SHA (SHA-1 for this repository snapshot; SHA-256 may be used by regenerated datasets)."
     },
     "source_line": {
       "type": [
@@ -43,6 +45,10 @@
     },
     "data": {
       "type": "object"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     }
   },
   "additionalProperties": true
