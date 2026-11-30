@@ -30,7 +30,65 @@
     },
     "automated_migration_actions": 13,
     "manual_migration_headings": 84,
-    "release_feature_entries": 82
+    "release_feature_entries": 82,
+    "api_field_coverage": {
+      "api_records": 33,
+      "fields": {
+        "purpose": {
+          "present": 32,
+          "blank": 1
+        },
+        "versioning": {
+          "present": 22,
+          "blank": 11
+        },
+        "authentication": {
+          "present": 25,
+          "blank": 8
+        },
+        "provider": {
+          "present": 33,
+          "blank": 0
+        },
+        "transport_protocol": {
+          "present": 25,
+          "blank": 8
+        },
+        "usage_within_component": {
+          "present": 26,
+          "blank": 7
+        },
+        "usage_within_opendesk": {
+          "present": 27,
+          "blank": 6
+        },
+        "usage_external_integration": {
+          "present": 27,
+          "blank": 6
+        },
+        "parallel_access": {
+          "present": 33,
+          "blank": 0
+        },
+        "message_protocol": {
+          "present": 26,
+          "blank": 7
+        },
+        "supported_standards": {
+          "present": 16,
+          "blank": 17
+        },
+        "documentation": {
+          "present": 33,
+          "blank": 0
+        }
+      }
+    },
+    "secret_table_shape": {
+      "expected_columns": 7,
+      "rows": 137,
+      "rows_with_unexpected_column_count": 0
+    }
   },
   "limitations": [
     "The original source repository referenced by the previous README was not resolvable through GitHub access at harvest time; source/destination mirror verification is not asserted.",
