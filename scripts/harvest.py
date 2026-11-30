@@ -78,25 +78,14 @@ def main():
                 for v in VERSION_RE.findall(line):
                     versions.append({"record_id":f"{rel}:version:{n}:{v}","source_path":rel,"source_sha256":digest,"source_line":n,"version":v})
         if rel=="apis.md":
-            for k,v in api_fields.items(): pass
-            # Re-scan API headings and their adjacent tables to make records robust to non-API sections.
-            for idx,line in enumerate(lines):
-                m=HEADING_RE.match(line)
-                if not m or len(m.group(1))<3 or "api" not in m.group(2).lower(): continue
-                heading=m.group(2).strip(); fields={}
-                j=idx+1
-                while j<len(lines):
-                    hm=HEADING_RE.match(lines[j])
-                    if hm and len(hm.group(1))<=len(m.group(1)): break
-                    if lines[j].strip().startswith("|") and j+1<len(lines) and re.match(r"^\s*\|?\s*:?-{3,}",lines[j+1].strip()):
-                        h,rs,end=parse_table(lines,j)
-                        if len(h)==2:
-                            for _,cells in rs:
-                                if len(cells)>=2 and clean_cell(cells[0]): fields[clean_cell(cells[0]).lower()]=clean_cell(cells[1])
-                        j=end; continue
-                    j+=1
-                if fields:
-                    apis.append({"record_id":rel+"#api-"+slug(heading),"source_path":rel,"source_sha256":digest,"source_line":idx+1,"api_name":fields.get("name",heading),"section":heading,"fields":fields})
+            api_heads=[s for s in sections if s["source_path"]==rel and s["level"]>=3 and "api" in s["heading"].lower()]
+            for head_index,head in enumerate(api_heads):
+                end_line=next((candidate["source_line"] for candidate in api_heads[head_index+1:] if candidate["level"]<=head["level"]),len(lines)+1)
+                matching=[t for t in tables if t["source_path"]==rel and head["source_line"]<t["source_line"]<end_line and t["heading_path"][:len(head["parent_path"])+1]==head["parent_path"]+[head["heading"]]]
+                fields={}
+                for row in matching:
+                    if len(row["headers"])==2 and len(row["cells"])>=2 and row["cells"][0]: fields[row["cells"][0].lower()]=row["cells"][1]
+                if fields: apis.append({"record_id":f"{rel}#api-{slug(head['heading'])}","source_path":rel,"source_sha256":digest,"source_line":head["source_line"],"api_name":fields.get("name",head["heading"]),"section":head["heading"],"parent_path":head["parent_path"],"fields":fields})
         docs.append({"record_id":rel,"record_type":"document","source_path":rel,"source_sha256":digest,"title":title,"bytes":file.stat().st_size,"word_count":len(re.findall(r"\b[\w'-]+\b",text,re.UNICODE)),"heading_count":len(doc_heads),"headings":doc_heads})
     for digest,paths in dup.items():
         if len(paths)>1:
