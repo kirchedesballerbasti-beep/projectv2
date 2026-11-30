@@ -34,7 +34,11 @@
         "code_block",
         "api",
         "component",
-        "version_mention"
+        "version_mention",
+        "secret_catalog_entry",
+        "migration_action",
+        "manual_migration_heading",
+        "release_feature"
       ]
     },
     "source_path": {
