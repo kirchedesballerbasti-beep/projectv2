@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_commit": "d05bbc1040785bc88ed9f960f1b84e6c7cfa3554",
+  "validated_at": "2026-11-30",
+  "checks": {
+    "jsonl_parsing": "passed for all nine corpus batches and three API extracts",
+    "corpus_batch_record_count": 4014,
+    "unique_corpus_batch_record_ids": 4014,
+    "duplicate_corpus_batch_record_ids": 0,
+    "document_records": 51,
+    "section_records": 763,
+    "link_records": 1359,
+    "table_row_records": 1493,
+    "code_block_metadata_records": 348,
+    "api_table_row_records": 506,
+    "api_records": 33,
+    "api_section_index_entries": 54,
+    "component_catalog_records": 17
+  },
+  "limitations": [
+    "The original source repository referenced by the previous README was not resolvable through GitHub access at harvest time; source/destination mirror verification is not asserted.",
+    "Initial corpus batch content_hash values use FNV-1a 32-bit and are not cryptographic integrity hashes; source_blob_sha provides exact Git object provenance.",
+    "Local-link completeness and exact duplicate groups across the entire corpus have not yet been calculated in the snapshot; the reproducible script emits a quality report.",
+    "The generator was syntax-checked and exercised on a small fixture; it has not yet been run against a complete local checkout of this repository."
+  ],
+  "next_validation": [
+    "Run scripts/harvest.py from a local checkout and compare its output with checked-in snapshots.",
+    "Validate all records against schemas/harvest-record.schema.json.",
+    "Resolve source repository/layout discrepancy and recalculate mirror coverage."
+  ]
+}
