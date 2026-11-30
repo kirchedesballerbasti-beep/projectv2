@@ -1,0 +1,54 @@
+{"section":"openDesk APIs","level":1,"line":6,"parent_path":[],"anchor":"opendesk-apis"}
+{"section":"IAM - Nubus","level":2,"line":67,"parent_path":["openDesk APIs"],"anchor":"iam---nubus"}
+{"section":"UMC Python API","level":3,"line":72,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"umc-python-api"}
+{"section":"UMC store API","level":3,"line":92,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"umc-store-api"}
+{"section":"IntercomService (ICS) API","level":3,"line":109,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"intercomservice-ics-api"}
+{"section":"High-level Listener modules API","level":3,"line":126,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"high-level-listener-modules-api"}
+{"section":"UDM Simple API","level":3,"line":145,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"udm-simple-api"}
+{"section":"UDM REST API","level":3,"line":165,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"udm-rest-api"}
+{"section":"UCR Python API","level":3,"line":182,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"ucr-python-api"}
+{"section":"Identity Store and Directory Service (LDAP)","level":3,"line":202,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"identity-store-and-directory-service-ldap"}
+{"section":"Nubus Provisioning Service","level":3,"line":222,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"nubus-provisioning-service"}
+{"section":"Nubus Authorization Service","level":3,"line":231,"parent_path":["openDesk APIs","IAM - Nubus"],"anchor":"nubus-authorization-service"}
+{"section":"Groupware - OX AppSuite / OX Dovecot","level":2,"line":240,"parent_path":["openDesk APIs"],"anchor":"groupware---ox-appsuite-ox-dovecot"}
+{"section":"Usage of APIs within openDesk","level":3,"line":246,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"usage-of-apis-within-opendesk"}
+{"section":"HTTP API","level":3,"line":263,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"http-api"}
+{"section":"SOAP API","level":3,"line":282,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"soap-api"}
+{"section":"REST API","level":3,"line":304,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"rest-api"}
+{"section":"CardDAV","level":3,"line":320,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"carddav"}
+{"section":"CalDAV","level":3,"line":337,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"caldav"}
+{"section":"IMAP","level":3,"line":354,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"imap"}
+{"section":"POP3","level":3,"line":371,"parent_path":["openDesk APIs","Groupware - OX AppSuite / OX Dovecot"],"anchor":"pop3"}
+{"section":"Files - Nextcloud","level":2,"line":388,"parent_path":["openDesk APIs"],"anchor":"files---nextcloud"}
+{"section":"Usage of APIs within openDesk","level":3,"line":392,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"usage-of-apis-within-opendesk"}
+{"section":"OCS API","level":3,"line":403,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"ocs-api"}
+{"section":"Notifications API","level":3,"line":420,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"notifications-api"}
+{"section":"Activity API","level":3,"line":438,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"activity-api"}
+{"section":"Remote wipe API","level":3,"line":455,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"remote-wipe-api"}
+{"section":"WebDAV","level":3,"line":472,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"webdav"}
+{"section":"CalDAV / CardDAV","level":3,"line":489,"parent_path":["openDesk APIs","Files - Nextcloud"],"anchor":"caldav-carddav"}
+{"section":"Weboffice - Collabora","level":2,"line":493,"parent_path":["openDesk APIs"],"anchor":"weboffice---collabora"}
+{"section":"PostMessage API","level":3,"line":517,"parent_path":["openDesk APIs","Weboffice - Collabora"],"anchor":"postmessage-api"}
+{"section":"Conversion API","level":3,"line":534,"parent_path":["openDesk APIs","Weboffice - Collabora"],"anchor":"conversion-api"}
+{"section":"Project management - OpenProject","level":2,"line":551,"parent_path":["openDesk APIs"],"anchor":"project-management---openproject"}
+{"section":"HATEOAS API","level":3,"line":562,"parent_path":["openDesk APIs","Project management - OpenProject"],"anchor":"hateoas-api"}
+{"section":"BCF API","level":3,"line":599,"parent_path":["openDesk APIs","Project management - OpenProject"],"anchor":"bcf-api"}
+{"section":"Video Conferencing - Jitsi","level":2,"line":616,"parent_path":["openDesk APIs"],"anchor":"video-conferencing---jitsi"}
+{"section":"IFrame API","level":3,"line":618,"parent_path":["openDesk APIs","Video Conferencing - Jitsi"],"anchor":"iframe-api"}
+{"section":"lib-jitsi-meet API","level":3,"line":635,"parent_path":["openDesk APIs","Video Conferencing - Jitsi"],"anchor":"lib-jitsi-meet-api"}
+{"section":"Jitsi Meet React SDK","level":3,"line":652,"parent_path":["openDesk APIs","Video Conferencing - Jitsi"],"anchor":"jitsi-meet-react-sdk"}
+{"section":"Chat - Element","level":2,"line":672,"parent_path":["openDesk APIs"],"anchor":"chat---element"}
+{"section":"Matrix Application Service API","level":3,"line":734,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-application-service-api"}
+{"section":"Matrix Client-Server API","level":3,"line":751,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-client-server-api"}
+{"section":"Matrix Server-Server API","level":3,"line":768,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-server-server-api"}
+{"section":"Matrix Push Gateway API","level":3,"line":785,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-push-gateway-api"}
+{"section":"Matrix Identity Service API","level":3,"line":802,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-identity-service-api"}
+{"section":"Matrix React SDK Module API","level":3,"line":819,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-react-sdk-module-api"}
+{"section":"Matrix Widget API","level":3,"line":836,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"matrix-widget-api"}
+{"section":"NeoBoard Data Model API","level":3,"line":853,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"neoboard-data-model-api"}
+{"section":"NeoDateFix REST API","level":3,"line":870,"parent_path":["openDesk APIs","Chat - Element"],"anchor":"neodatefix-rest-api"}
+{"section":"Knowledge management - XWiki","level":2,"line":887,"parent_path":["openDesk APIs"],"anchor":"knowledge-management---xwiki"}
+{"section":"REST API","level":3,"line":897,"parent_path":["openDesk APIs","Knowledge management - XWiki"],"anchor":"rest-api"}
+{"section":"Scripting API","level":3,"line":914,"parent_path":["openDesk APIs","Knowledge management - XWiki"],"anchor":"scripting-api"}
+{"section":"Java API","level":3,"line":931,"parent_path":["openDesk APIs","Knowledge management - XWiki"],"anchor":"java-api"}
+{"section":"JavaScript API","level":3,"line":948,"parent_path":["openDesk APIs","Knowledge management - XWiki"],"anchor":"javascript-api"}
