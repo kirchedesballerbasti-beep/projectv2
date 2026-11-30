@@ -23,7 +23,7 @@ This branch adds an initial structured harvest of the existing snapshot:
 - `data/generated/api-section-index.jsonl` — 54 API document headings.
 - `component-catalog.json` — existing 17-component catalog.
 
-All derived records point back to a source path, source line where available, and Git blob SHA. The initial corpus batches use an FNV-1a 32-bit content fingerprint only as a quick hint; it is **not** a cryptographic integrity hash. The Git blob SHA identifies the source object. The specialized API datasets use the common record envelope defined in `schemas/harvest-record.schema.json`.
+All derived records point back to a source path, source line where available, and Git blob SHA. The secret catalog records only documented secret names, purpose, support and rotation metadata; it does not contain credential values. The initial corpus batches use an FNV-1a 32-bit content fingerprint only as a quick hint; it is **not** a cryptographic integrity hash. The Git blob SHA identifies the source object. The specialized API datasets use the common record envelope defined in `schemas/harvest-record.schema.json`.
 
 ## Reproducible harvesting
 
