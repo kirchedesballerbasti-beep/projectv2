@@ -10,8 +10,8 @@ The original README and `SORTING-STATUS.md` describe a 41-file source mirror und
 
 This branch adds an initial structured harvest of the existing snapshot:
 
-- `data/raw-manifest.json` — file inventory, Git blob SHAs, sizes and raw source references.
-- `data/generated/index.json` — dataset index and record totals.
+- `data/raw-manifest.json` — 51 Markdown source files plus the component catalog, with pinned Git blob SHAs, sizes and immutable raw source references.
+- `data/generated/index.json` — dataset index, record totals and validation metadata.
 - `data/generated/corpus-batch-01.jsonl` through `corpus-batch-09.jsonl` — **4,014 provenance-linked records** across 51 documents:
   - 51 document records
   - 763 heading/section records
@@ -21,9 +21,13 @@ This branch adds an initial structured harvest of the existing snapshot:
 - `data/generated/apis-tables.jsonl` — 506 normalized API reference table rows.
 - `data/generated/api-records.jsonl` — 33 structured API records.
 - `data/generated/api-section-index.jsonl` — 54 API document headings.
+- `data/generated/secrets-catalog.jsonl` — 137 documented secret metadata records; no credential values.
+- `data/generated/automated-migration-actions.jsonl` — 13 automated migration action entries.
+- `data/generated/manual-migration-heading-index.jsonl` — 84 manual migration headings with release context.
+- `data/generated/release-feature-index.jsonl` — 82 release/configuration/feature entries across six versions.
 - `component-catalog.json` — existing 17-component catalog.
 
-All derived records point back to a source path, source line where available, and Git blob SHA. The secret catalog records only documented secret names, purpose, support and rotation metadata; it does not contain credential values. The initial corpus batches use an FNV-1a 32-bit content fingerprint only as a quick hint; it is **not** a cryptographic integrity hash. The Git blob SHA identifies the source object. The specialized API datasets use the common record envelope defined in `schemas/harvest-record.schema.json`.
+All extracted records retain source paths, source line numbers where available, and Git blob SHAs. The secret catalog contains documented names, purposes, support status and rotation metadata only. The initial corpus batches use an FNV-1a 32-bit content fingerprint for quick comparison; it is **not** a cryptographic integrity hash. The Git blob SHA identifies the source object. See `data/generated/quality-report-snapshot.json` for validation results and limitations.
 
 ## Reproducible harvesting
 
