@@ -76,7 +76,7 @@ def main():
                 code.append({"record_id":f"{rel}:code:{code_no}","record_type":"code_block","source_path":rel,"source_sha256":digest,"source_line":start,"language":lang,"bytes":len(raw.encode()),"sha256":sha(raw),"line_count":len(block),"content_included":False})
             if rel in {"updates.md","migrations.md","migrations-manual.md","migrations-automated.md","migrations-manual-archive.md","migrations-automated-archive.md"}:
                 for v in VERSION_RE.findall(line):
-                    versions.append({"record_id":f"{rel}:version:{n}:{v}","source_path":rel,"source_sha256":digest,"source_line":n,"version":v})
+                    versions.append({"record_id":f"{rel}:version:{n}:{v}","record_type":"version_mention","source_path":rel,"source_sha256":digest,"source_line":n,"version":v})
         if rel=="apis.md":
             api_heads=[s for s in sections if s["source_path"]==rel and s["level"]>=3 and "api" in s["heading"].lower()]
             for head_index,head in enumerate(api_heads):
@@ -85,7 +85,7 @@ def main():
                 fields={}
                 for row in matching:
                     if len(row["headers"])==2 and len(row["cells"])>=2 and row["cells"][0]: fields[row["cells"][0].lower()]=row["cells"][1]
-                if fields: apis.append({"record_id":f"{rel}#api-{slug(head['heading'])}-L{head['source_line']}","source_path":rel,"source_sha256":digest,"source_line":head["source_line"],"api_name":fields.get("name",head["heading"]),"section":head["heading"],"parent_path":head["parent_path"],"fields":fields})
+                if fields: apis.append({"record_id":f"{rel}#api-{slug(head['heading'])}-L{head['source_line']}","record_type":"api","source_path":rel,"source_sha256":digest,"source_line":head["source_line"],"api_name":fields.get("name",head["heading"]),"section":head["heading"],"parent_path":head["parent_path"],"fields":fields})
         docs.append({"record_id":rel,"record_type":"document","source_path":rel,"source_sha256":digest,"title":title,"bytes":file.stat().st_size,"word_count":len(re.findall(r"\b[\w'-]+\b",text,re.UNICODE)),"heading_count":len(doc_heads),"headings":doc_heads})
     for digest,paths in dup.items():
         if len(paths)>1:
