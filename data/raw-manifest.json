@@ -313,5 +313,13 @@
       "bytes": 21369,
       "raw_url": "https://raw.githubusercontent.com/kirchedesballerbasti-beep/projectv2/d05bbc1040785bc88ed9f960f1b84e6c7cfa3554/workflow.md"
     }
+  ],
+  "non_markdown_sources": [
+    {
+      "path": "component-catalog.json",
+      "git_blob_sha": "18d825b71c091eb29d7d55f3d839c38445f99c52",
+      "bytes": 6170,
+      "raw_url": "https://raw.githubusercontent.com/kirchedesballerbasti-beep/projectv2/d05bbc1040785bc88ed9f960f1b84e6c7cfa3554/component-catalog.json"
+    }
   ]
 }
