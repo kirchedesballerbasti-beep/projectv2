@@ -5,9 +5,19 @@
   "required": [
     "record_id",
     "record_type",
-    "source_path",
-    "source_blob_sha",
-    "data"
+    "source_path"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "source_blob_sha"
+      ]
+    },
+    {
+      "required": [
+        "source_sha256"
+      ]
+    }
   ],
   "properties": {
     "record_id": {
@@ -34,7 +44,12 @@
     "source_blob_sha": {
       "type": "string",
       "pattern": "^[a-f0-9]{40,64}$",
-      "description": "Git blob SHA (SHA-1 for this repository snapshot; SHA-256 may be used by regenerated datasets)."
+      "description": "Git blob SHA identifying the source object in the repository snapshot."
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of source content when generated from a local checkout."
     },
     "source_line": {
       "type": [
@@ -45,10 +60,6 @@
     },
     "data": {
       "type": "object"
-    },
-    "source_sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
     }
   },
   "additionalProperties": true
