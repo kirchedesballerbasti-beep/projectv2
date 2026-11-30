@@ -55,7 +55,22 @@
     "api_table_rows": 506,
     "api_records": 33,
     "api_section_index_entries": 54,
-    "component_catalog_records": 17
+    "component_catalog_records": 17,
+    "secrets_catalog_records": 137,
+    "automated_migration_actions": 13,
+    "manual_migration_headings": 84,
+    "release_feature_entries": 82,
+    "secret_support_status": {
+      "supported": 99,
+      "partial": 20,
+      "unsupported": 18
+    },
+    "secret_rotation_status": {
+      "documented_green": 1,
+      "documented_yellow": 3,
+      "documented_red": 2,
+      "tbd": 131
+    }
   },
   "hash_notes": {
     "source_blob_sha": "Git blob SHA-1; identifies the exact source blob in the snapshot",
@@ -68,5 +83,11 @@
     "duplicate_record_ids": 0,
     "verified_jsonl_records": 4014
   },
-  "quality_report": "data/generated/quality-report-snapshot.json"
+  "quality_report": "data/generated/quality-report-snapshot.json",
+  "specialized_extract_paths": [
+    "data/generated/secrets-catalog.jsonl",
+    "data/generated/automated-migration-actions.jsonl",
+    "data/generated/manual-migration-heading-index.jsonl",
+    "data/generated/release-feature-index.jsonl"
+  ]
 }
