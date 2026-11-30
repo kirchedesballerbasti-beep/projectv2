@@ -88,6 +88,18 @@
       "expected_columns": 7,
       "rows": 137,
       "rows_with_unexpected_column_count": 0
+    },
+    "jsonl_files": 16,
+    "total_jsonl_rows_all_outputs": 4923,
+    "specialized_record_ids_unique_per_file": true,
+    "specialized_records": {
+      "secrets": 137,
+      "automated_migration_actions": 13,
+      "manual_migration_headings": 84,
+      "release_feature_entries": 82,
+      "api_tables": 506,
+      "api_records": 33,
+      "api_sections": 54
     }
   },
   "limitations": [
@@ -95,7 +107,8 @@
     "Initial corpus batch content_hash values use FNV-1a 32-bit and are not cryptographic integrity hashes; source_blob_sha provides exact Git object provenance.",
     "Local-link completeness and exact duplicate groups across the entire corpus have not yet been calculated in the snapshot; the reproducible script emits a quality report.",
     "The generator was syntax-checked and exercised on a small fixture; it has not yet been run against a complete local checkout of this repository.",
-    "Secret, migration and release indexes are extracted from documented tables/headings; semantic interpretation of prose is intentionally limited and should be reviewed before operational use."
+    "Secret, migration and release indexes are extracted from documented tables/headings; semantic interpretation of prose is intentionally limited and should be reviewed before operational use.",
+    "Focused API section and table datasets intentionally overlap section/table records in the general corpus batches; treat them as convenience views, not additive unique facts."
   ],
   "next_validation": [
     "Run scripts/harvest.py from a local checkout and compare its output with checked-in snapshots.",
