@@ -15,13 +15,29 @@
     "api_table_row_records": 506,
     "api_records": 33,
     "api_section_index_entries": 54,
-    "component_catalog_records": 17
+    "component_catalog_records": 17,
+    "secret_catalog_records": 137,
+    "secret_support_status": {
+      "supported": 99,
+      "partial": 20,
+      "unsupported": 18
+    },
+    "secret_rotation_status": {
+      "documented_green": 1,
+      "documented_yellow": 3,
+      "documented_red": 2,
+      "tbd": 131
+    },
+    "automated_migration_actions": 13,
+    "manual_migration_headings": 84,
+    "release_feature_entries": 82
   },
   "limitations": [
     "The original source repository referenced by the previous README was not resolvable through GitHub access at harvest time; source/destination mirror verification is not asserted.",
     "Initial corpus batch content_hash values use FNV-1a 32-bit and are not cryptographic integrity hashes; source_blob_sha provides exact Git object provenance.",
     "Local-link completeness and exact duplicate groups across the entire corpus have not yet been calculated in the snapshot; the reproducible script emits a quality report.",
-    "The generator was syntax-checked and exercised on a small fixture; it has not yet been run against a complete local checkout of this repository."
+    "The generator was syntax-checked and exercised on a small fixture; it has not yet been run against a complete local checkout of this repository.",
+    "Secret, migration and release indexes are extracted from documented tables/headings; semantic interpretation of prose is intentionally limited and should be reviewed before operational use."
   ],
   "next_validation": [
     "Run scripts/harvest.py from a local checkout and compare its output with checked-in snapshots.",
