@@ -49,7 +49,9 @@
     "table_rows": 1493,
     "code_block_metadata": 348,
     "total_records": 4014,
-    "serialized_bytes": 1472813
+    "serialized_bytes": 1472813,
+    "jsonl_files": 16,
+    "total_jsonl_rows_all_outputs": 4923
   },
   "specialized_extracts": {
     "api_table_rows": 506,
@@ -81,7 +83,9 @@
   "record_id_validation": {
     "corpus_batch_ids_unique": true,
     "duplicate_record_ids": 0,
-    "verified_jsonl_records": 4014
+    "verified_jsonl_records": 4014,
+    "specialized_file_records": 316,
+    "specialized_ids_unique_per_file": true
   },
   "quality_report": "data/generated/quality-report-snapshot.json",
   "specialized_extract_paths": [
