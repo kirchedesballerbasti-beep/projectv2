@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0.0",
+  "source_repository": "agentballerbasti-delulu/x-docs-to-data",
+  "source_branch": "main",
+  "records": [
+    {
+      "id": "nubus",
+      "name": "Nubus",
+      "category": "identity-access-portal",
+      "purpose": "Central IAM, provisioning, authorization and user portal",
+      "dependencies": [
+        "openldap",
+        "keycloak",
+        "postgresql",
+        "s3",
+        "memcached",
+        "persistent-volume"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "openldap",
+      "name": "OpenLDAP",
+      "category": "directory",
+      "purpose": "Stores users, groups and identity/permission data consumed by applications",
+      "dependencies": [
+        "keycloak"
+      ],
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "category": "identity-provider",
+      "purpose": "OIDC provider and SSO; federates identity from OpenLDAP",
+      "dependencies": [
+        "openldap",
+        "postgresql"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "intercom-service",
+      "name": "Intercom Service",
+      "category": "integration",
+      "purpose": "Backend-for-frontend style authenticated cross-application integration",
+      "dependencies": [
+        "keycloak",
+        "redis"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "category": "files",
+      "purpose": "File sharing and storage",
+      "dependencies": [
+        "keycloak",
+        "openldap",
+        "postgresql",
+        "s3",
+        "redis",
+        "collabora",
+        "cryptpad"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "collabora",
+      "name": "Collabora Online",
+      "category": "office-editing",
+      "purpose": "Office document editing integrated with Nextcloud",
+      "dependencies": [
+        "nextcloud"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/monitoring.md"
+      ]
+    },
+    {
+      "id": "cryptpad",
+      "name": "CryptPad",
+      "category": "collaboration",
+      "purpose": "Diagram/collaborative document editing integrated with Nextcloud",
+      "dependencies": [
+        "nextcloud"
+      ],
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    },
+    {
+      "id": "element-synapse",
+      "name": "Element / Synapse",
+      "category": "chat",
+      "purpose": "Chat and collaboration over Matrix",
+      "dependencies": [
+        "keycloak",
+        "postgresql",
+        "persistent-volume",
+        "matrixrtc-sfu"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md",
+        "docs/requirements.md"
+      ]
+    },
+    {
+      "id": "matrixrtc-sfu",
+      "name": "MatrixRTC SFU",
+      "category": "realtime-media",
+      "purpose": "Carries Element call media; client-reachable TCP/UDP ports required",
+      "dependencies": [
+        "element-synapse",
+        "client-network"
+      ],
+      "evidence": [
+        "docs/requirements.md"
+      ]
+    },
+    {
+      "id": "ox-app-suite",
+      "name": "OX App Suite",
+      "category": "groupware",
+      "purpose": "Mail, calendar and address-book applications",
+      "dependencies": [
+        "keycloak",
+        "mariadb",
+        "redis",
+        "s3",
+        "ox-dovecot"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "ox-dovecot",
+      "name": "OX Dovecot",
+      "category": "mail-backend",
+      "purpose": "Mail backend for OX App Suite",
+      "dependencies": [
+        "cassandra",
+        "s3",
+        "persistent-volume"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "postfix",
+      "name": "Postfix",
+      "category": "mail-transport",
+      "purpose": "Mail transport integration with Dovecot",
+      "dependencies": [
+        "ox-dovecot",
+        "persistent-volume"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "openproject",
+      "name": "OpenProject",
+      "category": "project-management",
+      "purpose": "Project and task management",
+      "dependencies": [
+        "keycloak",
+        "openldap",
+        "postgresql",
+        "s3",
+        "memcached",
+        "persistent-volume"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "xwiki",
+      "name": "XWiki",
+      "category": "knowledge-management",
+      "purpose": "Knowledge management/wiki",
+      "dependencies": [
+        "keycloak",
+        "openldap",
+        "postgresql",
+        "persistent-volume"
+      ],
+      "evidence": [
+        "docs/architecture.md",
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "jitsi",
+      "name": "Jitsi",
+      "category": "video-conferencing",
+      "purpose": "Video conferencing",
+      "dependencies": [
+        "keycloak",
+        "client-network"
+      ],
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    },
+    {
+      "id": "clamav",
+      "name": "ClamAV",
+      "category": "antivirus",
+      "purpose": "Antivirus scanning database/service",
+      "dependencies": [
+        "persistent-volume"
+      ],
+      "evidence": [
+        "docs/data-storage.md"
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "category": "productivity",
+      "purpose": "Notes application listed in the high-level portal view",
+      "dependencies": [],
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    }
+  ],
+  "notes": [
+    "Dependencies are conceptual/documented relationships, not a complete runtime graph.",
+    "The catalog is a documentation-derived first pass; validate against release-specific Helm values and manifests."
+  ]
+}
