@@ -48,8 +48,8 @@ def main():
                 stack=[x for x in stack if x["level"]<level]
                 stack.append({"level":level,"title":heading})
                 anchor=slug(heading)
-                sec_id=rel+"#"+anchor
-                sections.append({"record_id":sec_id,"source_path":rel,"source_sha256":digest,"source_line":n,"level":level,"heading":heading,"anchor":anchor,"parent_path":[x["title"] for x in stack[:-1]]})
+                sec_id=rel+"#"+anchor+"-L"+str(number)
+                sections.append({"record_id":sec_id,"record_type":"section","source_path":rel,"source_sha256":digest,"source_line":n,"level":level,"heading":heading,"anchor":anchor,"parent_path":[x["title"] for x in stack[:-1]]})
                 doc_heads.append({"level":level,"heading":heading,"line":n,"anchor":anchor})
                 if file.name.lower()=="apis.md" and level>=3 and "api" in heading.lower():
                     active_api=heading; api_fields={}
@@ -58,11 +58,11 @@ def main():
                 raw=x.group(2).strip().split()[0].strip("<>")
                 target=raw.split("#",1)[0]
                 external=bool(re.match(r"^(https?:|mailto:|data:|//)",raw,re.I))
-                links.append({"record_id":f"{rel}:link:{n}:{x.start()}","source_path":rel,"source_sha256":digest,"source_line":n,"label":x.group(1).strip("[]"),"target":raw,"kind":"external" if external else "local","anchor":raw.split("#",1)[1] if "#" in raw else None})
+                links.append({"record_id":f"{rel}:link:{n}:{x.start()}","record_type":"link","source_path":rel,"source_sha256":digest,"source_line":n,"label":x.group(1).strip("[]"),"target":raw,"kind":"external" if external else "local","anchor":raw.split("#",1)[1] if "#" in raw else None})
             if line.strip().startswith("|") and n<len(lines) and re.match(r"^\s*\|?\s*:?-{3,}",lines[n].strip()):
                 table_no+=1; header,rows,end=parse_table(lines,n-1)
                 for row_line,cells in rows:
-                    tables.append({"record_id":f"{rel}:table:{table_no}:row:{row_line}","source_path":rel,"source_sha256":digest,"source_line":row_line,"table_number":table_no,"heading_path":[x["title"] for x in stack],"headers":header,"cells":cells})
+                    tables.append({"record_id":f"{rel}:table:{table_no}:row:{row_line}","record_type":"table_row","source_path":rel,"source_sha256":digest,"source_line":row_line,"table_number":table_no,"heading_path":[x["title"] for x in stack],"headers":header,"cells":cells})
                     if rel=="apis.md" and active_api and len(header)==2 and len(cells)>=2:
                         key=clean_cell(cells[0]).lower()
                         if key and key not in {"name"} and cells[1].strip(): api_fields[key]=clean_cell(cells[1])
@@ -73,7 +73,7 @@ def main():
                 while i<len(lines) and not lines[i].strip().startswith("```"):
                     block.append(lines[i]); i+=1
                 raw="\n".join(block)
-                code.append({"record_id":f"{rel}:code:{code_no}","source_path":rel,"source_sha256":digest,"source_line":start,"language":lang,"bytes":len(raw.encode()),"sha256":sha(raw),"line_count":len(block),"content_included":False})
+                code.append({"record_id":f"{rel}:code:{code_no}","record_type":"code_block","source_path":rel,"source_sha256":digest,"source_line":start,"language":lang,"bytes":len(raw.encode()),"sha256":sha(raw),"line_count":len(block),"content_included":False})
             if rel in {"updates.md","migrations.md","migrations-manual.md","migrations-automated.md","migrations-manual-archive.md","migrations-automated-archive.md"}:
                 for v in VERSION_RE.findall(line):
                     versions.append({"record_id":f"{rel}:version:{n}:{v}","source_path":rel,"source_sha256":digest,"source_line":n,"version":v})
